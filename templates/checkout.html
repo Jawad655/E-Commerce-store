@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<div class="panel"><h1 class="h4">Checkout: Rs {{ total }}</h1>
+<form method="post">{% csrf_token %}<input class="form-control mb-2" name="phone" placeholder="Phone" maxlength="20" required>
+<textarea class="form-control mb-2" name="address" placeholder="Delivery address" required></textarea>
+<button class="btn btn-primary">Place order (cash on delivery)</button></form></div>{% endblock %}

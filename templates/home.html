@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><h1>Gadgets for work and home</h1><p>Order online and pay cash on delivery.</p>
+<form><input class="form-control" name="q" value="{{ q }}" placeholder="Search products" aria-label="Search products"><button class="btn btn-warning">Search</button></form></section>
+<div class="row g-4">{% for p in products %}<div class="col-12 col-sm-6 col-lg-4"><article class="product">
+<div class="thumb">{% if p.image_url %}<img src="{{ p.image_url }}" alt="{{ p.name }}">{% else %}{{ p.name|first }}{% endif %}</div>
+<div class="info"><h2 class="h5">{{ p.name }}</h2><p class="text-muted small">{{ p.description }}</p><p class="price">Rs {{ p.price }}</p>
+<form method="post" action="{% url 'add' p.pk %}">{% csrf_token %}<button class="btn btn-primary w-100">Add to cart</button></form></div></article></div>
+{% empty %}<p>No products found. Try another search.</p>{% endfor %}</div>{% endblock %}
